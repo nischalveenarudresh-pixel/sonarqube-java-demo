@@ -56,7 +56,7 @@ pipeline {
                         returnStdout: true
                     ).trim()
 
-                    env.IMAGE_NAME = 'sonarqube-java-demo'
+                    env.IMAGE_NAME = 'lifecycle-lab-'
                     env.ECR_URI = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}"
                     env.IMAGE_TAG = "v1.${BUILD_NUMBER}"
 
