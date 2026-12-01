@@ -55,7 +55,7 @@ pipeline {
                         script: 'aws sts get-caller-identity --query Account --output text',
                         returnStdout: true
                     ).trim()
-
+                    ECR_REPO = "devops-ecr-hands-on"
                     env.IMAGE_NAME = 'lifecycle-lab-'
                     env.ECR_URI = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}"
                     env.IMAGE_TAG = "v1.${BUILD_NUMBER}"
